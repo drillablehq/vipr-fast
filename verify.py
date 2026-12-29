@@ -217,12 +217,13 @@ def check_lean_proof() -> int:
     return len(axiom_lines)
 
 
-def check_rust_workspace() -> Path:
+def check_rust_workspace(target_dir: Path) -> Path:
     cargo = find_cargo_bin()
     env = os.environ.copy()
     cargo_dir = str(Path(cargo).parent)
     if cargo_dir not in env.get("PATH", ""):
         env["PATH"] = f"{cargo_dir}:{env.get('PATH', '')}"
+    env["CARGO_TARGET_DIR"] = str(target_dir)
 
     def run_cargo(args: list[str]) -> subprocess.CompletedProcess[str]:
         return subprocess.run([cargo] + args, cwd=str(ROOT), env=env, capture_output=True, text=True)
@@ -237,7 +238,7 @@ def check_rust_workspace() -> Path:
         r = run_cargo(args)
         require(r.returncode == 0, f"{label} failed:\n{r.stdout}\n{r.stderr}")
 
-    rlibs = sorted((ROOT / "target" / "release").rglob("libvipr_rns*.rlib"))
+    rlibs = sorted((target_dir / "release").rglob("libvipr_rns*.rlib"))
     require(bool(rlibs), "Could not locate built libvipr_rns*.rlib")
     nm = shutil.which("nm")
     require(nm is not None, "nm binary required for zero-panic rlib audit")
@@ -247,7 +248,7 @@ def check_rust_workspace() -> Path:
     bad_syms = [ln for ln in nm_res.stdout.splitlines() if banned_re.search(ln)]
     require(not bad_syms, f"Panic or libm symbols found in {rlibs[0]}:\n" + "\n".join(bad_syms))
 
-    bin_path = ROOT / "target" / "release" / "vipr-fast"
+    bin_path = target_dir / "release" / "vipr-fast"
     require(bin_path.is_file(), f"Missing release binary {bin_path}")
     return bin_path
 
@@ -370,9 +371,10 @@ def main() -> None:
     n_manifest = check_manifest()
     check_lean_rust_constant_parity()
     n_axioms = check_lean_proof()
-    bin_path = check_rust_workspace()
-    check_bundled_fixtures(bin_path)
-    check_randomized_differential(bin_path)
+    with tempfile.TemporaryDirectory(prefix="vipr_fast_verify_") as td:
+        bin_path = check_rust_workspace(Path(td))
+        check_bundled_fixtures(bin_path)
+        check_randomized_differential(bin_path)
     dt = time.perf_counter() - t0
     print(
         f"ALL VERIFICATION GATES PASSED ({dt:.2f}s): "
