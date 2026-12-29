@@ -1,0 +1,15 @@
+% Negative control: derivation references a row past its final-use hint (must be rejected).
+VER 1.0
+VAR 1
+x
+INT 0
+OBJ min
+1 0 1
+CON 1 0
+c0 G 2 1 0 1
+RTP range 2 2
+SOL 1
+s0 1 0 2
+DER 2
+d0 G 2 1 0 1 { lin 1 0 1 } 1
+d1 G 2 OBJ { lin 1 1 1 } -1

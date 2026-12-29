@@ -1,0 +1,15 @@
+% Valid VIPR 1.1 certificate exercising lin weak automatic bound completion.
+VER 1.1
+VAR 2
+x y
+INT 0
+OBJ min
+1 0 1
+CON 2 1
+c0 G 5 2 0 1 1 1
+b0 L 2 1 1 1
+RTP range 3 3
+SOL 1
+s0 2 0 3 1 2
+DER 1
+d0 G 3 OBJ { lin weak { 0 } 1 0 1 } -1

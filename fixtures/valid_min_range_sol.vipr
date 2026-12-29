@@ -1,0 +1,17 @@
+% Valid VIPR 1.0 optimal range certificate exercising Tier-1 4-prime RNS (2^51 dyadic scale) and { sol } cutoff.
+VER 1.0
+VAR 1
+x
+INT 1
+0
+OBJ min
+1 0 3
+CON 1 0
+c0 G 5629499534213120 1 0 2251799813685248
+RTP range 9 9
+SOL 1
+s0 1 0 3
+DER 3
+cut L 8 1 0 3 { sol } -1
+r_x G 3 1 0 1 { rnd 1 0 1/2251799813685248 } 3
+lb G 9 OBJ { lin 1 2 3 } -1

@@ -1,0 +1,10 @@
+[package]
+name = "vipr-rns"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Zero-panic no_std 4-prime 62-bit Residue Number System (248-bit exact dynamic range) for certified MIP proof checking"
+
+[lib]
+name = "vipr_rns"
+path = "src/lib.rs"

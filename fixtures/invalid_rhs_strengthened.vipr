@@ -1,0 +1,14 @@
+% Negative control: claimed RHS strictly stronger than linear combination RHS (must be rejected).
+VER 1.0
+VAR 1
+x
+INT 0
+OBJ min
+1 0 1
+CON 1 0
+c0 G 1 1 0 1
+RTP range 2 2
+SOL 1
+s0 1 0 2
+DER 1
+d0 G 2 OBJ { lin 1 0 1 } -1

@@ -1,0 +1,24 @@
+[package]
+name = "vipr-fast"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Zero-copy binary-arena, 4-prime RNS-accelerated, Lean-4-soundness-certified VIPR 1.0/1.1 MIP certificate checker"
+
+[[bin]]
+name = "vipr-fast"
+path = "src/main.rs"
+
+[lib]
+name = "vipr_fast"
+path = "src/lib.rs"
+
+[dependencies]
+vipr-rns = { path = "../vipr-rns" }
+memmap2 = "0.9"
+num-bigint = "0.4"
+num-integer = "0.1"
+num-rational = "0.4"
+num-traits = "0.2"
+rayon = "1.10"
+smallvec = "1.13"

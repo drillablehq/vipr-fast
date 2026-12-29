@@ -1,0 +1,14 @@
+% Negative control: Chvatal-Gomory rounding applied to a continuous variable (must be rejected).
+VER 1.0
+VAR 1
+x
+INT 0
+OBJ min
+1 0 1
+CON 1 0
+c0 G 1 1 0 2
+RTP range 1 1
+SOL 1
+s0 1 0 1
+DER 1
+bad_rnd G 1 OBJ { rnd 1 0 1/2 } -1
